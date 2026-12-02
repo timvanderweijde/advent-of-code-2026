@@ -1,17 +1,12 @@
 use std::{cmp::Reverse, collections::HashMap};
 
-fn main() {
-    let input = read_input();
-    let ids = parse_ids(&input);
+pub fn run(input: &str) {
+    let ids = parse_ids(input);
     let votes = count_votes(&ids);
     let sorted = sort_votes_by_score(votes);
 
     print_top_three(&sorted);
     print_bottom_three(sorted);
-}
-
-fn read_input() -> String {
-    std::fs::read_to_string("src/input.txt").expect("could not read input.txt")
 }
 
 fn parse_ids(input: &str) -> Vec<i32> {

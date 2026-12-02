@@ -1,0 +1,23 @@
+mod day1;
+mod day2;
+
+use std::{env, fs, io, path::Path};
+
+fn read_input(day: &str) -> io::Result<String> {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("src")
+        .join(day)
+        .join("input.txt");
+
+    fs::read_to_string(path)
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    match env::args().nth(1).as_deref() {
+        None | Some("1") => day1::run(&read_input("day1")?),
+        Some("2") => day2::run(&read_input("day2")?),
+        _ => return Err("Usage: cargo run -- <1|2>".into()),
+    }
+
+    Ok(())
+}
