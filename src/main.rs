@@ -1,5 +1,6 @@
 mod day1;
 mod day2;
+mod day3;
 
 use std::{env, fs, io, path::Path};
 
@@ -16,6 +17,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match env::args().nth(1).as_deref() {
         None | Some("1") => day1::run(&read_input("day1")?),
         Some("2") => day2::run(&read_input("day2")?),
+        Some("3") => day3::run(&read_input("day3")?),
         _ => return Err("Usage: cargo run -- <1|2>".into()),
     }
 
