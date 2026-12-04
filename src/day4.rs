@@ -1,4 +1,12 @@
+use std::hint::black_box;
+use std::time::{Duration, Instant};
+
 pub fn run(input: &str) {
+    benchmark("Part 1", input, solve_part1);
+    benchmark("Part 2", input, solve_part2);
+}
+
+fn solve_part1(input: &str) -> i64 {
     let barcodes = parse_barcode_input(input);
 
     let mut total = 0;
@@ -7,12 +15,32 @@ pub fn run(input: &str) {
 
         total = total + cnt;
     }
-    println!("{:?}", total);
+    total
+}
 
-    let barcodesday2 = parse_barcode_input_day2(input);
+fn solve_part2(input: &str) -> i64 {
+    let barcodes = parse_barcode_input_day2(input);
+    calculate_instruction(&barcodes)
+}
 
-    let cnt2: i64 = calculate_instruction(&barcodesday2);
-    println!("{:?}", cnt2);
+fn benchmark(label: &str, input: &str, solve: fn(&str) -> i64) {
+    const RUNS: usize = 10000;
+    let mut durations = Vec::with_capacity(RUNS);
+    let mut result = 0;
+
+    for _ in 0..RUNS {
+        let start = Instant::now();
+        result = black_box(solve(black_box(input)));
+        durations.push(start.elapsed());
+    }
+
+    durations.sort_unstable();
+    let average = durations.iter().sum::<Duration>() / RUNS as u32;
+    let median = (durations[RUNS / 2 - 1] + durations[RUNS / 2]) / 2;
+    println!(
+        "{label}: {result}, average {average:?}, median {median:?} over {RUNS} runs (min {:?}, max {:?})",
+        durations[0], durations[RUNS - 1]
+    );
 }
 
 fn parse_barcode_input(input: &str) -> Vec<&str> {
