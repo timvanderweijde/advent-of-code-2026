@@ -2,6 +2,7 @@ mod day1;
 mod day2;
 mod day3;
 mod day4;
+mod day5;
 
 use std::{env, fs, io, path::Path};
 
@@ -20,7 +21,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Some("2") => day2::run(&read_input("day2")?),
         Some("3") => day3::run(&read_input("day3")?),
         Some("4") => day4::run(&read_input("day4")?),
-        _ => return Err("Usage: cargo run -- <1|2>".into()),
+        Some("5") => day5::run(&read_input("day5")?),
+        _ => return Err("Usage: cargo run -- <1|2|3|4|5>".into()),
     }
 
     Ok(())
