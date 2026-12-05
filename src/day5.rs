@@ -1,9 +1,11 @@
-use std::collections::HashSet;
+use std::collections::{HashSet, VecDeque};
 
 pub fn run(input: &str) {
     let buttons = parse_microwave_input(input);
     let sum = sum_reachable_values(&buttons);
     println!("Part 1: {sum}");
+    let part2: i64 = reachable_values_part2(&buttons).iter().sum();
+    println!("Part 2: {part2}");
 }
 
 fn parse_microwave_input(input: &str) -> Vec<&str> {
@@ -38,6 +40,22 @@ fn sum_reachable_values(buttons: &[&str]) -> i64 {
     }
 
     results.into_iter().sum()
+}
+
+fn reachable_values_part2(buttons: &[&str]) -> HashSet<i64> {
+    let mut visited = HashSet::from([0]);
+    let mut pending = VecDeque::from([0]);
+
+    while let Some(display) = pending.pop_front() {
+        for &button in buttons {
+            let next = press_button(display, button);
+            if next <= 9999 && visited.insert(next) {
+                pending.push_back(next);
+            }
+        }
+    }
+
+    visited
 }
 
 fn press_button(display: i64, button: &str) -> i64 {
@@ -188,6 +206,18 @@ mod tests {
     fn example_reachable_values_sum() {
         let buttons = super::parse_microwave_input("[9] [*9] [/2] [1->9] [oct] [bksp]");
         assert_eq!(sum_reachable_values(&buttons), 4268);
+    }
+
+    #[test]
+    fn example_part2_reachable_values_sum() {
+        let buttons = super::parse_microwave_input("[9] [*9] [/2] [1->9] [oct] [bksp]");
+        assert_eq!(reachable_values_part2(&buttons).iter().sum::<i64>(), 35332647);
+    }
+
+    #[test]
+    fn part2_limits_display_to_four_digits() {
+        let values = reachable_values_part2(&["[9]"]);
+        assert_eq!(values, HashSet::from([0, 9, 99, 999, 9999]));
     }
 
     #[test]
